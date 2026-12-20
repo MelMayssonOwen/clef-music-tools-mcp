@@ -11,6 +11,42 @@ This is a hosted remote MCP server. There is nothing to install and no account o
 - Server card: https://clefdrills.com/.well-known/mcp/server-card.json
 - License: MIT (this repository's metadata and docs)
 
+## Play an example
+
+### Turn a guitar riff into piano notes
+
+The first note is fret 1 on the B string. In standard tuning that’s [middle C on the piano](https://clefdrills.com/tools/guitar-fretboard-to-piano/?utm_source=github&utm_medium=referral&utm_campaign=clef-music-tools&utm_content=middle-c#1.2.1.0.s). The next note is the open high E string. After the second E, the last three notes all fall on the B string.
+
+```text
+e|---0-1-3-0-------|
+B|-1---------3-0-1-|
+G|-----------------|
+D|-----------------|
+A|-----------------|
+E|-----------------|
+```
+
+Pass the six lines to `tab_to_piano_notes` as `tab`. Read the returned MIDI numbers from left to right.
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Piano | C4 | E4 | F4 | G4 | E4 | D4 | B3 | C4 |
+| MIDI | 60 | 64 | 65 | 67 | 64 | 62 | 59 | 60 |
+
+[Play all eight notes in your browser](https://clefdrills.com/riff/?utm_source=github&utm_medium=referral&utm_campaign=clef-music-tools&utm_content=riff). The exercise gives each note one beat at 80 bpm. The tab itself only specifies the order.
+
+### Play along with a guitarist using a capo
+
+A guitarist plays `G D/F# Em C` with a capo on fret 2. To match the sound on piano, move every note up two semitones, including the bass note after the slash.
+
+```json
+{ "chords": "G D/F# Em C", "semitones": 2 }
+```
+
+`transpose_chords` returns `A E/G# F#m D`. For the second chord, play G♯ in the left hand and an E major chord in the right.
+
+[Hear the four chords and see the piano keys](https://clefdrills.com/tools/guitar-chords-to-piano/?utm_source=github&utm_medium=referral&utm_campaign=clef-music-tools&utm_content=capo#capo=2&chords=G+D%2FF%23+Em+C). The chart starts with the original shapes and applies the capo for you.
+
 ## Connect
 
 Claude Code:
